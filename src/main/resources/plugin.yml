@@ -1,0 +1,28 @@
+name: KalendarzAdwentowy
+version: 2.0.0
+main: pl.anarchiaffa.kalendarz.KalendarzPlugin
+api-version: '1.21'
+author: Anarchia FFA
+description: Kalendarz Adwentowy z odbieraniem zaleglych nagrod, CustomModelData i panelem admina
+
+commands:
+  kalendarz:
+    description: Otwiera Kalendarz Adwentowy
+    aliases: [adwent]
+    usage: /kalendarz [normal|premium]
+  kalendarzadmin:
+    description: Panel administracyjny kalendarza
+    aliases: [kadmin]
+    permission: kalendarz.admin
+    usage: /kalendarzadmin help
+
+permissions:
+  kalendarz.use:
+    description: Dostep do Kalendarza Adwentowego
+    default: true
+  kalendarz.premium:
+    description: Dostep do Kalendarza Premium bez karnetu
+    default: false
+  kalendarz.admin:
+    description: Panel administracyjny
+    default: op

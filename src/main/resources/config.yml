@@ -1,0 +1,158 @@
+# ==================== KALENDARZ ADWENTOWY ====================
+# Kolory: &a &b &c ... Placeholdery podane przy opisach.
+
+prefix: "&6[Adwent] &7"
+enabled: true
+timezone: "Europe/Warsaw"
+
+# Dzien #1 kalendarza. Dzien #N odblokowuje sie o polnocy (start-date + N-1).
+start-date: "2026-12-01"
+# Liczba dni (max 24 - tyle miesci GUI)
+total-days: 24
+
+# true  = jesli jest 18 grudnia, odbierzesz wszystkie dni 1-18 (nic nie przepada)
+# false = mozna odebrac tylko dzisiejszy dzien, wczesniejsze przepadaja
+catch-up: true
+
+sounds: true
+# Tytul na ekranie po odebraniu nagrody
+announce-title: true
+
+gui:
+  title: "&8Kalendarz adwentowy"
+  title-premium: "&8Kalendarz adwentowy &d&lPremium"
+  # Material tla pustych slotow (np. BLACK_STAINED_GLASS_PANE). Puste = bez tla (jak na screenach)
+  filler: ""
+  close:
+    material: BARRIER
+    name: "&cZamknij"
+  collect-all:
+    material: CHEST
+    name: "&aOdbierz wszystkie dostępne"
+    lore:
+      - ""
+      - "&7Odbierasz od razu wszystkie nagrody,"
+      - "&7które są już dla Ciebie dostępne."
+      - ""
+      - "&eKliknij, aby odebrać"
+
+# ==================== WYGLAD PRZEDMIOTOW (CustomModelData) ====================
+# Wszystko dziala na CustomModelData - nie trzeba zadnej zmiany w texture packu poza
+# przypisaniem modeli do tych liczb (albo zostaw 0 i uzyj item-model / textury glowy).
+#   material          - bazowy przedmiot (np. PLAYER_HEAD, PAPER, RED_SHULKER_BOX)
+#   custom-model-data - liczba CustomModelData (0 = brak)
+#   item-model        - opcjonalnie "namespace:klucz" (komponent item_model, 1.21.2+)
+#   texture           - opcjonalnie tekstura glowy Base64 (tylko dla PLAYER_HEAD)
+#   glow              - blysk enchantu
+items:
+  collected: { material: LIME_SHULKER_BOX, custom-model-data: 1001, item-model: "", texture: "", glow: false }
+  ready:     { material: RED_SHULKER_BOX,  custom-model-data: 1002, item-model: "", texture: "", glow: true }
+  locked:    { material: GRAY_SHULKER_BOX, custom-model-data: 1003, item-model: "", texture: "", glow: false }
+  missed:    { material: BLACK_SHULKER_BOX, custom-model-data: 1004, item-model: "", texture: "", glow: false }
+# Opcjonalnie inny wyglad dla Premium - odkomentuj i zmien:
+# items-premium:
+#   collected: { material: LIME_SHULKER_BOX, custom-model-data: 2001 }
+#   ready:     { material: PURPLE_SHULKER_BOX, custom-model-data: 2002, glow: true }
+#   locked:    { material: GRAY_SHULKER_BOX, custom-model-data: 2003 }
+#   missed:    { material: BLACK_SHULKER_BOX, custom-model-data: 2004 }
+
+# ==================== OPISY PRZEDMIOTOW ====================
+# Placeholdery: {day} {date} (data odblokowania) {collected} (data odbioru)
+# Linia "{rewards}" jest zastepowana lista nagrod danego dnia.
+text:
+  collected-title: "&bDzień #{day}"
+  collected-lore:
+    - "&fTen dzień został &bodebrany&f!"
+    - ""
+    - "&7Odebrano: &f{collected}"
+  ready-title: "&aDzień #{day}"
+  ready-lore:
+    - "&fNagroda na ten dzień jest &agotowa&f!"
+    - ""
+    - "&7Nagroda:"
+    - "{rewards}"
+    - ""
+    - "&eKliknij, aby odebrać!"
+  locked-title: "&eDzień #{day}"
+  locked-lore:
+    - "&fNagroda na ten dzień nie została jeszcze &eodkryta&f!"
+    - ""
+    - "&7Odblokuje się: &f{date}"
+  missed-title: "&cDzień #{day}"
+  missed-lore:
+    - "&fTen dzień już minął, a nagroda &cprzepadła&f."
+  noaccess-title: "&eDzień #{day}"
+  noaccess-lore:
+    - "&fNagroda Premium:"
+    - "{rewards}"
+    - ""
+    - "&7Wymagany &dKarnet Premium&7."
+
+# ==================== PREMIUM (opcjonalny drugi kalendarz) ====================
+premium:
+  enabled: false
+  permission: "kalendarz.premium"
+  cena: "150 vPLN"
+  stara-cena: "387 vPLN"
+  znizka: "-51%"
+  # Komenda wykonywana PRZEZ GRACZA po kliknieciu "kup" (bez /, {player}). Puste = brak
+  purchase-command: ""
+  # Komenda wykonywana PRZEZ KONSOLE (np. "sklep open {player}"). Puste = brak
+  purchase-console-command: ""
+  button:
+    material: PURPLE_SHULKER_BOX
+    custom-model-data: 1005
+    name: "&d&lPremium Karnet"
+    lore:
+      - ""
+      - "&7Codziennie dodatkowe nagrody"
+      - "&7w kalendarzu adwentowym!"
+      - ""
+      - "&fWartość nagród: &c&m{stara-cena}"
+      - "&fCena karnetu: &a{cena} &c({znizka})"
+      - "&7Nagrody z minionych dni odbierzesz od razu po zakupie!"
+      - ""
+      - "&eKliknij, aby zobaczyć nagrody"
+    lore-owned:
+      - ""
+      - "&7Masz aktywny karnet Premium."
+      - ""
+      - "&aKliknij, aby otworzyć"
+  buy:
+    material: NETHER_STAR
+    custom-model-data: 1006
+    name: "&d&lPremium Karnet"
+    lore:
+      - ""
+      - "&7Codziennie dodatkowe nagrody"
+      - "&7w kalendarzu adwentowym!"
+      - ""
+      - "&fWartość nagród: &c&m{stara-cena}"
+      - "&fCena karnetu: &a{cena} &c({znizka})"
+      - "&7Nagrody z minionych dni odbierzesz od razu po zakupie!"
+      - ""
+      - "&aKliknij, aby kupić!"
+normal-button:
+  material: LIME_SHULKER_BOX
+  custom-model-data: 1007
+  name: "&a&lKalendarz Normalny"
+  lore:
+    - ""
+    - "&7Codzienne nagrody dla każdego gracza."
+    - ""
+    - "&eKliknij, aby otworzyć"
+
+messages:
+  no-permission: "&cNie masz uprawnień."
+  player-only: "&cTa komenda jest tylko dla graczy."
+  disabled: "&cKalendarz adwentowy jest obecnie wyłączony."
+  claimed: "&aOdebrano nagrodę za dzień &e#{day}&a!"
+  claimed-all: "&aOdebrano &e{count} &anagród z kalendarza!"
+  nothing-to-claim: "&cNie masz teraz żadnych nagród do odebrania."
+  locked: "&cTen dzień jeszcze nie nadszedł! Odblokuje się &f{date}&c."
+  already: "&cTę nagrodę już odebrano."
+  missed: "&cTen dzień już minął, nagroda przepadła."
+  no-premium: "&cNie masz Kalendarza Premium."
+  premium-purchase: "&7Karnet Premium kupisz w sklepie serwera."
+  title-main: "&a&lNagroda odebrana!"
+  title-sub: "&7Dzień &e#{day}"
