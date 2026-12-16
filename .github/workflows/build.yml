@@ -9,8 +9,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: mvn -B clean package
+          cache: maven
+      - name: Build
+        run: |
+          for i in 1 2 3 4 5; do
+            mvn -B clean package && exit 0
+            echo "Próba $i nieudana, czekam..."
+            sleep 30
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: KalendarzAdwentowy
-          path: target/KalendarzAdwentowy.jar
+          path:
